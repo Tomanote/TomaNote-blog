@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./brand.css";
+@import "./content.css";
 
 @theme {
   --font-sans: var(--tn-font-family-default);
