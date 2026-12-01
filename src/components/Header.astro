@@ -12,7 +12,7 @@ const locale = Astro.currentLocale || "en";
 const isSpanish = locale === "es";
 
 const nav = [
-  { label: isSpanish ? "Artículos" : "Articles", href: "/" },
+  { label: isSpanish ? "Artículos" : "Articles", href: isSpanish ? "/es/" : "/" },
   { label: isSpanish ? "App" : "App", href: APP_URL, external: true },
   { label: isSpanish ? "Docs" : "Docs", href: DOCS_URL, external: true },
 ];
@@ -20,7 +20,7 @@ const nav = [
 
 <header class="site-header" role="banner">
   <div class="header-inner">
-    <a href="/" class="site-brand" aria-label={isSpanish ? "TomaNote Blog - Inicio" : "TomaNote Blog - Home"}>
+    <a href={isSpanish ? "/es/" : "/"} class="site-brand" aria-label={isSpanish ? "TomaNote Blog - Inicio" : "TomaNote Blog - Home"}>
       <img src={logoDark.src} alt="TomaNote" title="TomaNote" class="site-logo site-logo--dark">
       <img src={logoLight.src} alt="TomaNote" title="TomaNote" class="site-logo site-logo--light">
       <span class="brand-text">TomaNote Blog</span>
