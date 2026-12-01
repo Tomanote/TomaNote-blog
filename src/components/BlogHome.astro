@@ -49,20 +49,24 @@ const t = {
 
       {heroPost && (() => {
         const postUrl = getPostUrl(heroPost.id);
-        const ogImage = heroPost.data.ogImage || "/og-image.png";
+        // No fallback hero image: an article without `ogImage` renders
+        // text-only instead of borrowing the site's social card (#8).
+        const heroImage = heroPost.data.ogImage;
         return (
-          <article class="post-card hero-card flex! flex-row!" data-featured={heroPost.data.featured}>
-            <a href={postUrl} class="post-card-image-link w-[50%]" aria-label={heroPost.data.title}>
-              <img src={ogImage} alt={heroPost.data.title} class="post-card-image" loading="eager" width="1200" height="630" />
-              <span class="post-card-image-overlay">
-                {t.readMore}
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </span>
-            </a>
-            <div class="post-card-body w-[50%]">
+          <article class={`post-card hero-card${heroImage ? " flex! flex-row!" : " hero-card--no-image"}`} data-featured={heroPost.data.featured}>
+            {heroImage && (
+              <a href={postUrl} class="post-card-image-link w-[50%]" aria-label={heroPost.data.title}>
+                <img src={heroImage} alt={heroPost.data.title} class="post-card-image" loading="eager" width="1200" height="630" />
+                <span class="post-card-image-overlay">
+                  {t.readMore}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </a>
+            )}
+            <div class={`post-card-body${heroImage ? " w-[50%]" : " w-full"}`}>
               <header class="post-card-header">
                 {heroPost.data.featured && (<span class="featured-badge">{t.featured}</span>)}
                 <time class="post-date" datetime={heroPost.data.publishDate.toISOString()}>
@@ -100,19 +104,21 @@ const t = {
         <div class="posts-grid">
           {gridPosts.map((post) => {
             const postUrl = getPostUrl(post.id);
-            const ogImage = post.data.ogImage || "/og-image.png";
+            const ogImage = post.data.ogImage;
             return (
               <article class="post-card" data-featured={post.data.featured}>
-                <a href={postUrl} class="post-card-image-link" aria-label={post.data.title}>
-                  <img src={ogImage} alt={post.data.title} class="post-card-image" loading="lazy" width="600" height="315" />
-                  <span class="post-card-image-overlay">
-                    {t.readMore}
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                  </span>
-                </a>
+                {ogImage && (
+                  <a href={postUrl} class="post-card-image-link" aria-label={post.data.title}>
+                    <img src={ogImage} alt={post.data.title} class="post-card-image" loading="lazy" width="600" height="315" />
+                    <span class="post-card-image-overlay">
+                      {t.readMore}
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </span>
+                  </a>
+                )}
                 <div class="post-card-body">
                   <header class="post-card-header">
                     {post.data.featured && (<span class="featured-badge">{t.featured}</span>)}
@@ -198,6 +204,8 @@ const t = {
     color: var(--tn-color-text);
   }
 
+  .hero-card--no-image { grid-template-columns: 1fr; }
+  .hero-card--no-image .post-card-body { padding: 2.5rem; }
   .hero-card { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 2.5rem; align-items: stretch; border: 1px solid var(--tn-color-accent); border-radius: var(--tn-border-radius); overflow: hidden; background: var(--tn-color-secondary-background); }
   .hero-card .post-card-image-link { aspect-ratio: auto; min-height: 280px; }
   .hero-card .post-card-image { height: 100%; min-height: 280px; }
